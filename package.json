@@ -1,0 +1,40 @@
+{
+  "name": "lisapet-language",
+  "displayName": "lisapet Language",
+  "description": "Syntax highlighting for the lisapet programming language",
+  "version": "0.0.1",
+  "publisher": "lisapet",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lesnikyan/lisapet_syntax.git"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "lisapet",
+        "aliases": [
+          "lisapet",
+          "lisapet"
+        ],
+        "extensions": [
+          ".et"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "lisapet",
+        "scopeName": "source.lisapet",
+        "path": "./syntaxes/lisapet.tmLanguage.json"
+      }
+    ]
+  }
+}
