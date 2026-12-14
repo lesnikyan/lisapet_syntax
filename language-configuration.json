@@ -12,18 +12,47 @@
     { "open": "[", "close": "]" },
     { "open": "(", "close": ")" },
     { "open": "\"", "close": "\"" },
-    { "open": "'", "close": "'" }
+    { "open": "'", "close": "'" },
+    { "open": "`", "close": "`" }
   ],
   "surroundingPairs": [
     ["{", "}"],
     ["[", "]"],
     ["(", ")"],
     ["\"", "\""],
-    ["'", "'"]
+    ["'", "'"],
+    ["`", "`"]
   ],
   "indentationRules": {
-    "increaseIndentPattern": "^.*(:|\\{)\\s*(#.*)?$",
-    "decreaseIndentPattern": "^\\s*(\\}|\\]|\\)|else\\b|fi\\b).*"
+    "increaseIndentPattern": "^\\s*(:func|if|else|for|while|match).*\\s*(#.*)?$",
+    "decreaseIndentPattern": "^\\s*:else\\b).*"
   },
+  "onEnterRules": [
+    {
+      "beforeText": "^\\s*(if|else|while|for|func|match|grup).*\\s*$",
+      "action": {
+        "indent": "indent"
+      }
+    },
+    {
+      "beforeText": "^\\s*(struct|enum)\\s+\\w+\\s*$",
+      "action": {
+        "indent": "indent"
+      }
+    },
+    {
+      "beforeText": "^\\s*struct\\s+\\w+\\(\\s*[\\w][\\w\\s,\\.]*\\)\\s*$",
+      "action": {
+        "indent": "indent"
+      }
+    },
+    {
+      "beforeText": "^\\s*.*$",
+      "afterText": "^\\s*(else)\\b.*$",
+      "action": {
+        "indent": "outdent"
+      }
+    }
+  ],
   "wordPattern": "[a-zA-Z_][a-zA-Z0-9_]*"
 }
