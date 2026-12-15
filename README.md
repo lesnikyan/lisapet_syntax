@@ -1,6 +1,9 @@
-# Lisapet Language Support
+# Lisapet Language Support  
 
-Syntax highlighting module for the Lisapet programming language in Visual Studio Code.
+Syntax highlighting module for the Lisapet programming language in Visual Studio Code.  
+
+Example. Classic C++ theme.  
+![example: classic C++ theme](example.png "classic C++ theme")
 
 ## Features
 
