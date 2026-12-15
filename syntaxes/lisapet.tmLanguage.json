@@ -9,6 +9,9 @@
       "include": "#strings"
     },
     {
+      "include": "#raw-strings"
+    },
+    {
       "include": "#keywords"
     },
     {
@@ -31,9 +34,57 @@
     },
     {
       "include": "#brackets"
-    }
+    },
+        {
+          "include": "#builtins"
+        }
   ],
   "repository": {
+    "embedded": {
+      "patterns": [
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#keywords"
+        },
+        {
+          "include": "#constants"
+        },
+        {
+          "include": "#functions"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#types"
+        },
+        {
+          "include": "#sequences"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "include": "#brackets"
+        },
+        {
+          "include": "#builtins"
+        }
+      ]
+    },
+    "builtins" :{
+      "patterns": [
+        {
+          "name": "entity.name.function.support.builtin.lisapet",
+          "match": "\\b(?:print|repr|len|defined)\\b"
+        }
+      ]
+    },
     "comments": {
       "patterns": [
         {
@@ -47,32 +98,11 @@
         }
       ]
     },
-    "strings": {
+    "raw-strings": {
       "patterns": [
+        
         {
-          "name": "string.quoted.tripledouble.lisapet",
-          "begin": "\"\"\"",
-          "end": "\"\"\"",
-          "patterns": [
-            {
-              "name": "constant.character.escape.lisapet",
-              "match": "\\\\."
-            }
-          ]
-        },
-        {
-          "name": "string.quoted.triplesingle.lisapet",
-          "begin": "'''",
-          "end": "'''",
-          "patterns": [
-            {
-              "name": "constant.character.escape.lisapet",
-              "match": "\\\\."
-            }
-          ]
-        },
-        {
-          "name": "string.quoted.triplebackticks.lisapet",
+          "name": "string.quoted.triple.raw.lisapet",
           "begin": "```",
           "end": "```",
           "patterns": [
@@ -83,29 +113,7 @@
           ]
         },
         {
-          "name": "string.quoted.double.lisapet",
-          "begin": "\"",
-          "end": "\"",
-          "patterns": [
-            {
-              "name": "constant.character.escape.lisapet",
-              "match": "\\\\."
-            }
-          ]
-        },
-        {
-          "name": "string.quoted.single.lisapet",
-          "begin": "'",
-          "end": "'",
-          "patterns": [
-            {
-              "name": "constant.character.escape.lisapet",
-              "match": "\\\\."
-            }
-          ]
-        },
-        {
-          "name": "string.quoted.backticks.lisapet",
+          "name": "string.quoted.raw.lisapet",
           "begin": "`",
           "end": "`",
           "patterns": [
@@ -114,6 +122,41 @@
               "match": "\\\\[\\\\`]"
             }
           ]
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.triple.double.lisapet",
+          "begin": "\"\"\"",
+          "end": "\"\"\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.lisapet",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.triple.single.lisapet",
+          "begin": "'''",
+          "end": "'''",
+          "patterns": [
+            {
+              "name": "constant.character.escape.lisapet",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.double.lisapet",
+           "match": "\"(?:\\\\.|[^\"\\\\])*\""
+         
+        },
+        {
+          "name": "string.quoted.single.lisapet",
+            "match": "'(?:\\\\.|[^'\\\\])*'"
         }
       ]
     },
@@ -148,8 +191,16 @@
     "types": {
       "patterns": [
         {
-          "name": "storage.type.promitive.lisapet",
-          "match": "\\b(?:int|float|bool|byte|glif|bytes|string|mur|any)\\b"
+          "name": "storage.type.numeric.lisapet",
+          "match": "\\b(?:int|float|bool|byte|mur)\\b"
+        },
+        {
+          "name": "storage.type.primitive.lisapet",
+          "match": "\\b(?:glif|bytes|any)\\b"
+        },
+        {
+          "name": "storage.type.string.lisapet",
+          "match": "\\bstring\\b"
         },
         {
           "name": "storage.type.other.lisapet",
@@ -160,33 +211,33 @@
     "numbers": {
       "patterns": [
         {
-          "name": "constant.numeric.float",
-          "match": "\\b[0-9]+\\.([0-9]+)?\\b"
-        },
-        {
-          "name": "constant.numeric.integer",
-          "match": "\\b[0-9]+\\b"
-        },
-        {
-          "name": "constant.numeric.byte",
+          "name": "constant.numeric.byte.lisapet",
           "match": "\\b00x[0-9a-f]{1,2}\\b"
         },
         {
-          "name": "constant.numeric.hex",
+          "name": "constant.numeric.float.lisapet",
+          "match": "\\b[0-9]+\\.([0-9]+)?\\b"
+        },
+        {
+          "name": "constant.numeric.integer.lisapet",
+          "match": "\\b[0-9]+\\b"
+        },
+        {
+          "name": "constant.numeric.hex.lisapet",
           "match": "\\b0x[0-9a-f]+\\b"
         },
         {
-          "name": "constant.numeric.octal",
+          "name": "constant.numeric.octal.lisapet",
           "match": "\\b0o[0-7]+\\b"
         },
         {
-          "name": "constant.numeric.binary",
+          "name": "constant.numeric.binary.lisapet",
           "match": "\\b0b[01]+\\b"
         }
       ]
     },
     "sequences": {
-      "name": "meta.sequence.bytes",
+      "name": "meta.sequence.bytes.lisapet",
       "begin": "\\b0(?:x|b|o|d)\\[",
       "end": "\\]",
       "patterns": [
@@ -194,15 +245,23 @@
           "include": "#numbers"
         },
         {
-          "match": "[0-9a-f\\s]+"
+          "match": "[0-9a-f ]*"
         }
       ]
     },
     "operators": {
       "patterns": [
         {
-          "name": "keyword.operator.lisapet",
-          "match": "==|!=|<=|>=|\\+|-|\\*|/|=|<|>|%|\\+=|-=|\\*=|/=|%=|\\||<-|->|/\\:|\\?\\:|\\?|\\:|\\.\\.\\.|\\.\\.|~>|\\$|\\^|\\*\\*|\\\\\\^"
+          "name": "keyword.operator.long.lisapet",
+          "match": "\\*\\*|\\\\\\^|==|!=|<=|>=|\\+=|-=|\\*=|/=|%=|\\|\\|&&|<<|>>"
+        },
+        {
+          "name": "keyword.operator.special.lisapet",
+          "match": "\\.\\.\\.|\\.\\.|~>|<-|->|\\:\\:|=~|\\?~|/~|/\\:|\\?\\:|\\?>|!\\?>"
+        },
+        {
+          "name": "keyword.operator.short.lisapet",
+          "match": "\\+|-|\\*|/|=|<|>|%|\\^|&|\\||~|\\?|\\:|\\$|!|\\^|!"
         }
       ]
     },
