@@ -1,6 +1,6 @@
 # Lisapet Language Support
 
-Syntax highlighting for the Lisapet programming language in Visual Studio Code.
+Syntax highlighting module for the Lisapet programming language in Visual Studio Code.
 
 ## Features
 
@@ -19,3 +19,9 @@ Syntax highlighting for the Lisapet programming language in Visual Studio Code.
 - .et
 
 ## Installation
+1. clone repo.
+2. cd repo dir.
+3. do:
+  vsce package
+4. Install through: 
+  Extensions > Install from VSIX 
