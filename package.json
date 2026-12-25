@@ -2,7 +2,7 @@
   "name": "lisapet-language",
   "displayName": "lisapet Language",
   "description": "Syntax highlighting for the lisapet programming language",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "publisher": "lisapet",
   "engines": {
     "vscode": "^1.80.0"
