@@ -164,7 +164,7 @@
       "patterns": [
         {
           "name": "keyword.control.lisapet",
-          "match": "\\b(if|else|for|while|match|break|continue|return|import|func|struct|grup|enum|const)\\b"
+          "match": "\\b(if|else|for|while|match|break|continue|return|import|func|struct|grup|enum|const|todo)\\b"
         }
       ]
     },
